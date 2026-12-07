@@ -17,6 +17,11 @@ Isi kedua versi sama. Bedanya tata letak: versi 16:9 menyusun kolom ke samping,
 versi potret menumpuknya ke bawah (angka di lengkung mihrab, fakta di baris
 bawah, tiga kolom jadi tiga baris).
 
+Latar kedua versi: **lingkaran merah agak menyala** — cincin konsentris dari
+tengah plus empat bulatan lembut di sudut, di atas dasar hitam hangat
+(`--night:#0C0705`). Warna diatur di `.atmos` dan `.glow`; naikkan/turunkan
+nilai `rgba(232,58,44, …)` untuk membuatnya lebih atau kurang menyala.
+
 Ukuran deck di layar:
 
 | Layar | 16:9 (tinggi terpakai) | Potret (tinggi terpakai) |
