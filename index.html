@@ -209,6 +209,8 @@ body.editing .download .apk{border-bottom-style:dashed}
 .rotate-hint b{color:var(--brass);font-weight:500}
 .rotate-hint .act{flex:0 0 auto;font-family:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
   padding:8px 12px;border-radius:999px;border:none;background:rgba(200,164,92,.92);color:#07120E;cursor:pointer}
+.rotate-hint .act.ghost{background:transparent;color:rgba(200,164,92,.9);
+  box-shadow:inset 0 0 0 1px rgba(200,164,92,.45)}
 .rotate-hint .x{flex:0 0 auto;background:transparent;border:none;color:rgba(239,230,212,.45);
   font-size:17px;line-height:1;padding:2px 4px;cursor:pointer}
 
@@ -435,10 +437,11 @@ body.editing [contenteditable="true"]{outline:1px dashed rgba(200,164,92,.5);out
 <!-- kontrol navigasi di luar stage -->
 <nav class="deck-controls" id="deckControls" aria-label="Navigasi slide"></nav>
 
-<!-- mode edit -->
+<!-- petunjuk: muncul saat layar tegak, menawarkan versi potret -->
 <div class="rotate-hint" id="rotateHint">
-  <span>Layar masih <b>tegak</b> — deck 16:9 jadi kecil. Putar HP ke mendatar.</span>
-  <button class="act" id="hintGo" type="button">Penuhi layar</button>
+  <span>Layar <b>tegak</b> — versi potret lebih pas di HP.</span>
+  <a class="act" href="./potret/" style="text-decoration:none;display:inline-block">Versi potret</a>
+  <button class="act ghost" id="hintGo" type="button">Putar</button>
   <button class="x" id="hintClose" type="button" aria-label="Tutup">×</button>
 </div>
 
