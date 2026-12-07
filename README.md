@@ -3,13 +3,36 @@
 Deck 8 slide untuk aplikasi **Ahlunnur**: pendamping ibadah harian (Al-Qur'an,
 Al-Ma'tsurat Qubra, Ushul Isyrin) yang berjalan tanpa internet.
 
-Satu berkas HTML, tanpa dependensi build. Slide ditulis pada kanvas tetap
-1920x1080 lalu diskalakan utuh, jadi tata letak tidak berubah di layar mana pun.
+Satu berkas HTML, tanpa dependensi build. Slide ditulis pada kanvas tetap lalu
+diskalakan utuh, jadi tata letak tidak berubah di layar mana pun.
 
-## Buka
+## Dua versi
 
-- Daring: https://sutriaman322.github.io/ahlunnur-deck/
-- Luring: buka `index.html` langsung di peramban
+| Versi | Kanvas | Alamat | Untuk |
+|---|---|---|---|
+| Mendatar (16:9) | 1920x1080 | https://sutriaman322.github.io/ahlunnur-deck/ | laptop, proyektor, HP mendatar |
+| Potret (9:16) | 1080x1920 | https://sutriaman322.github.io/ahlunnur-deck/potret/ | HP tegak, dibagikan lewat chat |
+
+Isi kedua versi sama. Bedanya tata letak: versi 16:9 menyusun kolom ke samping,
+versi potret menumpuknya ke bawah (angka di lengkung mihrab, fakta di baris
+bawah, tiga kolom jadi tiga baris).
+
+Ukuran deck di layar:
+
+| Layar | 16:9 (tinggi terpakai) | Potret (tinggi terpakai) |
+|---|---|---|
+| HP 412x915 tegak | 412x232 px — 25% | 412x732 px — 80% |
+| HP 360x800 tegak | 360x203 px — 25% | 360x640 px — 80% |
+| Tablet 800x1280 | 800x450 px — 35% | 720x1280 px — 100% |
+| Desktop 1440x900 | 1440x810 px — 90% | 506x900 px — 100% (kolom tengah) |
+
+Saat deck 16:9 dibuka di layar tegak, muncul bar petunjuk dengan tombol
+**Versi potret** dan **Putar** (layar penuh + kunci mendatar). Bar bisa ditutup.
+
+## Buka luring
+
+Buka `index.html` (mendatar) atau `potret/index.html` (potret) langsung di
+peramban — tidak perlu server.
 
 ## Navigasi
 
@@ -18,20 +41,20 @@ Satu berkas HTML, tanpa dependensi build. Slide ditulis pada kanvas tetap
 | Slide berikutnya | `→` `↓` `Spasi` `PageDown` · geser kiri · scroll |
 | Slide sebelumnya | `←` `↑` `PageUp` · geser kanan |
 | Slide pertama / terakhir | `Home` / `End` |
-| Layar penuh + kunci mendatar | `F` atau tombol ⤢ di kanan kontrol |
-
-Deck ditulis pada kanvas 16:9, jadi di layar **tegak** ia hanya mengisi ~25%
-tinggi layar (selebar layar, tetapi pendek) — itu bawaan rasio, bukan salah
-skala. Tekan ⤢ (atau putar HP ke mendatar) untuk mengisi layar penuh; bar
-petunjuk muncul sendiri saat layar masih tegak dan bisa ditutup.
 | Lompat ke slide | titik di bagian bawah |
+| Layar penuh | `F` atau tombol ⤢ di kanan kontrol |
+| Layar penuh + kunci mendatar | tombol **Putar** di bar petunjuk (versi 16:9) |
+
+Di versi potret, geser atas-bawah juga berpindah slide (arah yang wajar untuk
+layar tegak).
 
 ## Mode edit
 
 Tekan `E` atau arahkan kursor ke pojok kiri atas untuk memunculkan tombol
 **Edit**. Semua teks bertanda `data-edit` bisa diubah langsung di halaman;
-perubahan disimpan di `localStorage`. `Ctrl+S` mengunduh salinan HTML hasil
-editan.
+perubahan disimpan di `localStorage` (kunci terpisah per versi:
+`ahlunnur-deck-v1` dan `ahlunnur-deck-potret-v1`). `Ctrl+S` mengunduh salinan
+HTML hasil editan.
 
 ## Isi slide
 
