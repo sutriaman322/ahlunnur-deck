@@ -194,6 +194,23 @@ body.editing .download .apk{border-bottom-style:dashed}
   background:rgba(200,164,92,.28);transition:transform .25s,background .25s;padding:0}
 .deck-controls button.on{background:var(--brass);transform:scale(1.5)}
 .deck-controls .count{font-family:var(--font-body);font-size:12px;letter-spacing:.18em;color:rgba(239,230,212,.55);margin-left:6px}
+.deck-controls .fs{width:auto;height:auto;padding:5px 8px;border-radius:6px;font-size:13px;line-height:1;
+  color:rgba(200,164,92,.9);background:transparent;border:1px solid rgba(200,164,92,.32)}
+.deck-controls .fs:hover{background:rgba(200,164,92,.16)}
+.deck-controls .fs.on{background:rgba(200,164,92,.9);color:#07120E;border-color:transparent}
+
+/* bar petunjuk: hanya muncul saat layar tegak, karena deck 16:9 butuh mendatar */
+.rotate-hint{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:9001;display:none;
+  align-items:center;gap:12px;padding:11px 12px 11px 18px;border-radius:999px;
+  background:rgba(7,18,14,.94);border:1px solid rgba(200,164,92,.45);
+  color:#EFE6D4;font-family:'Jost',sans-serif;font-size:13px;line-height:1.35;
+  max-width:min(92vw,460px);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.rotate-hint.show{display:flex}
+.rotate-hint b{color:var(--brass);font-weight:500}
+.rotate-hint .act{flex:0 0 auto;font-family:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 12px;border-radius:999px;border:none;background:rgba(200,164,92,.92);color:#07120E;cursor:pointer}
+.rotate-hint .x{flex:0 0 auto;background:transparent;border:none;color:rgba(239,230,212,.45);
+  font-size:17px;line-height:1;padding:2px 4px;cursor:pointer}
 
 /* ===========================================================
    MODE EDIT — tombol muncul saat hover pojok kiri atas / tekan E
@@ -419,22 +436,71 @@ body.editing [contenteditable="true"]{outline:1px dashed rgba(200,164,92,.5);out
 <nav class="deck-controls" id="deckControls" aria-label="Navigasi slide"></nav>
 
 <!-- mode edit -->
+<div class="rotate-hint" id="rotateHint">
+  <span>Layar masih <b>tegak</b> — deck 16:9 jadi kecil. Putar HP ke mendatar.</span>
+  <button class="act" id="hintGo" type="button">Penuhi layar</button>
+  <button class="x" id="hintClose" type="button" aria-label="Tutup">×</button>
+</div>
+
 <div class="edit-hotzone"></div>
 <button class="edit-toggle" id="editToggle" title="Mode edit (E)">Edit</button>
 
 <script>
 /* ===========================================================
-   1. PEMBESAR STAGE — 1920x1080 selalu 16:9 di semua layar
+   1. PEMBESAR STAGE — 1920x1080 diskalakan memenuhi layar
+   Dipakai visualViewport bila ada: di Android, innerHeight ikut
+   menghitung bilah alamat sehingga deck tampak lebih kecil.
    =========================================================== */
-(function(){
+const StageFit=(function(){
   const stage=document.getElementById('deckStage');
-  function fit(){
-    const f=Math.min(window.innerWidth/1920,window.innerHeight/1080);
-    const x=(window.innerWidth-1920*f)/2, y=(window.innerHeight-1080*f)/2;
-    stage.style.transform=`translate(${x}px,${y}px) scale(${f})`;
+
+  function view(){
+    const vv=window.visualViewport;
+    if(vv&&vv.width&&vv.height)return{w:vv.width,h:vv.height,ox:vv.offsetLeft||0,oy:vv.offsetTop||0};
+    const d=document.documentElement;
+    return{w:d.clientWidth||window.innerWidth,h:d.clientHeight||window.innerHeight,ox:0,oy:0};
   }
-  fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
+
+  function fit(){
+    const {w,h,ox,oy}=view();
+    const f=Math.min(w/1920,h/1080);
+    const x=ox+(w-1920*f)/2, y=oy+(h-1080*f)/2;
+    stage.style.transform=`translate(${x}px,${y}px) scale(${f})`;
+    return {w,h,scale:f};
+  }
+
+  function schedule(){
+    fit();
+    requestAnimationFrame(fit);
+    setTimeout(fit,120);
+    setTimeout(fit,420);
+  }
+
+  schedule();
+  window.addEventListener('resize',schedule);
+  window.addEventListener('orientationchange',()=>{schedule();setTimeout(fit,650)});
+  if(window.visualViewport){
+    visualViewport.addEventListener('resize',fit);
+    visualViewport.addEventListener('scroll',fit);
+  }
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  document.addEventListener('fullscreenchange',()=>{schedule();setTimeout(fit,700)});
+
+  return {fit,view,schedule};
 })();
+
+/* ===========================================================
+   1b. LAYAR PENUH + KUNCI MENDATAR (satu ketukan)
+   =========================================================== */
+async function fillScreen(){
+  const root=document.documentElement;
+  try{
+    if(!document.fullscreenElement)await root.requestFullscreen?.({navigationUI:'hide'});
+  }catch(e){}
+  try{await screen.orientation?.lock?.('landscape')}catch(e){}
+  StageFit.schedule();
+  setTimeout(StageFit.fit,700);
+}
 
 /* ===========================================================
    2. KONTROLER PRESENTASI
@@ -458,10 +524,16 @@ class SlidePresentation{
       b.addEventListener('click',()=>this.show(n));
       this.controls.appendChild(b);
     });
-    this.dots=[...this.controls.querySelectorAll('button')];
+    this.dots=[...this.controls.querySelectorAll('button:not(.fs)')];
     const c=document.createElement('span');
     c.className='count';c.id='deckCount';
     this.controls.appendChild(c);
+    const fs=document.createElement('button');
+    fs.type='button';fs.className='fs';fs.id='fsBtn';fs.title='Layar penuh mendatar';
+    fs.setAttribute('aria-label','Layar penuh mendatar');
+    fs.textContent='\u2921';
+    fs.addEventListener('click',fillScreen);
+    this.controls.appendChild(fs);
   }
   show(n){
     this.i=Math.max(0,Math.min(n,this.slides.length-1));
@@ -567,6 +639,25 @@ editToggle.addEventListener('mouseenter',reveal);
 editToggle.addEventListener('mouseleave',conceal);
 hotzone.addEventListener('click',()=>editor.toggle());
 editToggle.addEventListener('click',()=>editor.toggle());
+
+/* petunjuk "putar HP": hanya saat layar tegak dan belum ditutup */
+(function(){
+  const hint=document.getElementById('rotateHint');
+  let closed=false;
+  function check(){
+    const {w,h}=StageFit.view();
+    const portrait=h>w*1.05;
+    hint.classList.toggle('show',portrait&&!closed);
+    const btn=document.getElementById('fsBtn');
+    if(btn)btn.classList.toggle('on',!!document.fullscreenElement);
+  }
+  document.getElementById('hintClose').addEventListener('click',()=>{closed=true;hint.classList.remove('show')});
+  document.getElementById('hintGo').addEventListener('click',()=>{fillScreen();setTimeout(check,900)});
+  check();
+  window.addEventListener('resize',()=>setTimeout(check,150));
+  window.addEventListener('orientationchange',()=>setTimeout(check,350));
+  document.addEventListener('fullscreenchange',()=>setTimeout(check,350));
+})();
 
 document.addEventListener('keydown',e=>{
   if(e.target.isContentEditable)return;

@@ -18,7 +18,12 @@ Satu berkas HTML, tanpa dependensi build. Slide ditulis pada kanvas tetap
 | Slide berikutnya | `→` `↓` `Spasi` `PageDown` · geser kiri · scroll |
 | Slide sebelumnya | `←` `↑` `PageUp` · geser kanan |
 | Slide pertama / terakhir | `Home` / `End` |
-| Layar penuh | `F` |
+| Layar penuh + kunci mendatar | `F` atau tombol ⤢ di kanan kontrol |
+
+Deck ditulis pada kanvas 16:9, jadi di layar **tegak** ia hanya mengisi ~25%
+tinggi layar (selebar layar, tetapi pendek) — itu bawaan rasio, bukan salah
+skala. Tekan ⤢ (atau putar HP ke mendatar) untuk mengisi layar penuh; bar
+petunjuk muncul sendiri saat layar masih tegak dan bisa ditutup.
 | Lompat ke slide | titik di bagian bawah |
 
 ## Mode edit
