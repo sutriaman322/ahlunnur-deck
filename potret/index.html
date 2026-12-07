@@ -81,7 +81,7 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
 /* ===========================================================
    HEADER BLOK — menumpuk vertikal
    =========================================================== */
-.head{flex:0 0 auto;margin-top:104px}
+.head{flex:0 0 auto;margin-top:104px;margin-bottom:56px}
 .kicker{font-size:20px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass)}
 h2{font-family:var(--font-display);font-weight:700;font-size:88px;line-height:1.1;
   margin-top:16px;color:var(--cream)}
@@ -96,7 +96,7 @@ h2{font-family:var(--font-display);font-weight:700;font-size:88px;line-height:1.
   clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
 
 /* lengkung mihrab — di potret jadi lengkung lebar di tengah */
-.arch{flex:0 0 auto;margin:70px auto 0;width:560px;height:470px;position:relative;
+.arch{flex:0 0 auto;margin:auto auto 0;width:560px;height:470px;position:relative;
   border:1px solid var(--brass-dim);border-bottom:none;border-radius:280px 280px 0 0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:linear-gradient(180deg,rgba(200,164,92,.06),rgba(200,164,92,0) 66%)}
@@ -108,18 +108,21 @@ h2{font-family:var(--font-display);font-weight:700;font-size:88px;line-height:1.
 
 /* baris fakta — melekat ke bawah slide */
 .rows{flex:0 0 auto;margin-top:auto;width:100%}
-/* varian "fill": baris disebar memenuhi sisa tinggi (slide tanpa lengkung) */
-.rows.fill{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+/* varian "fill": baris jadi pita seimbang mengisi sisa tinggi (slide tanpa lengkung) */
+.rows.fill{flex:1 1 auto;display:flex;flex-direction:column}
+.rows.fill .row{flex:1 1 0;align-items:center}
 .rows .row{display:flex;align-items:baseline;justify-content:space-between;gap:26px;
   padding:24px 0;border-top:1px solid var(--brass-faint)}
 .rows .row:last-child{border-bottom:1px solid var(--brass-faint)}
 .rows .t{font-size:29px;font-weight:300;color:var(--cream);line-height:1.35}
 .rows .v{font-family:var(--font-display);font-size:31px;color:var(--brass);white-space:nowrap}
 
-/* tiga kolom — di potret jadi tiga baris bertumpuk, disebar penuh */
+/* tiga kolom — di potret jadi tiga pita bertumpuk, tinggi sama */
 .cols{flex:1 1 auto;margin-top:auto;width:100%;display:flex;flex-direction:column;
-  justify-content:space-between;border-top:1px solid var(--brass-faint)}
-.cols .col{background:var(--night);padding:34px 32px 32px;border-top:1px solid var(--brass-faint)}
+  border-top:1px solid var(--brass-faint)}
+.cols .col{flex:1 1 0;background:var(--night);padding:34px 32px 32px;
+  display:flex;flex-direction:column;justify-content:center;
+  border-top:1px solid var(--brass-faint)}
 .cols .col:first-child{border-top:none}
 .cols .cn{font-size:17px;letter-spacing:.3em;color:var(--brass)}
 .cols .ct{font-family:var(--font-display);font-size:58px;line-height:1.1;margin:12px 0 10px;color:var(--cream)}
